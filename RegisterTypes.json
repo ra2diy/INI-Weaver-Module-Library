@@ -1,5 +1,33 @@
 ﻿{
     "RegisterTypes": {
+        "Skill": {
+            "FrameColor": [ 54, 54, 179 ],
+            "Name": "技能",
+            "NeedRegisterList": true,
+			"DefaultLinks": {
+                "TechnoTypes": "Skills",
+				"AttachEffectTypes":"Skill.Grant",
+				"CommandButton":"UI.Skill",
+				"Skill":"Skill.Next"
+            }
+        },
+        "CommandSet": {
+            "FrameColor": [ 0, 255, 255 ],
+            "Name": "面板",
+            "NeedRegisterList": true,
+			"DefaultLinks": {
+			"TechnoTypes": "UI.CommandSets",
+			"AttachEffectTypes":"Skill.CommandSetGrant"
+            }
+        },
+        "CommandButton": {
+            "FrameColor": [ 51, 204, 255 ],
+            "Name": "按钮",
+            "NeedRegisterList": true,
+			"DefaultLinks": {
+			"CommandSet": "UI.Slot1"
+            }
+        },
         "InfantryTypes": {
             "FrameColor": [ 54, 179, 54 ],
             "Name": "步兵",
@@ -39,7 +67,8 @@
                 "ExtraFire": "ExtraFire.Primary",
                 "Revenge": "Revenge.Types",
                 "ProjectileTypes": "ShrapnelWeapon",
-				"Animations":"Weapon"
+				"Animations":"Weapon",
+				"Skill":"Skill.Cast.Weapons"
             }
         },
         "Warheads": {
@@ -79,7 +108,8 @@
                 "ProjectileTypes": "Image",
                 "Warheads": "AnimList",
                 "WeaponTypes": "Anim",
-                "Particles": "Image"
+                "Particles": "Image",
+				"Skill":"Skill.Cast.PreviewSHP"
             }
         },
         "Particles": {
@@ -448,7 +478,8 @@
                 "Art_SHPInfantry": "CameoPCX",
                 "Art_SHPVehicle": "CameoPCX",
                 "Art_SHPBuilding": "CameoPCX",
-                "SuperWeaponTypes": "SidebarPCX"
+                "SuperWeaponTypes": "SidebarPCX",
+				"CommandButton":"UI.IconPCX"
             }
         },
         "Art_SHPBuilding": {
@@ -814,7 +845,8 @@
 				"Host":"Host.AttachEffects",
 				"DamageReaction":"DamageReaction.TriggeredAttachEffects",
 				"GiftBox":"GiftBox.AttachEffects",
-				"CounterTrigger":"CountTrigger.AttachEffects"
+				"CounterTrigger":"CountTrigger.AttachEffects",
+				"Skill":"Skill.Cast.AttachEffects"
 
             }
         }
